@@ -1,0 +1,30 @@
+                           +------------------+
+                           |       User       |
+                           |    Web Browser   |
+                           +------------------+
+                                     |
+                                     | HTTP
+                                     v
+                           +------------------+
+                           |  www.foobar.com  |
+                           +------------------+
+                                     |
+                                     | DNS (A Record)
+                                     v
+                           +------------------+
+                           |     HAProxy      |
+                           |  Load Balancer   |
+                           +------------------+
+                              /            \
+                             /              \
+                            v                v
+
++------------------------------------------------+    +------------------------------------------------+
+|                    SERVER 1                    |    |                    SERVER 2                    |
+|------------------------------------------------|    |------------------------------------------------|
+| Nginx (Web Server)                             |    | Nginx (Web Server)                             |
+| Application Server                             |    | Application Server                             |
+| Application Files (Code Base)                  |    | Application Files (Code Base)                  |
+| MySQL - Primary (Master)                       |<-->| MySQL - Replica (Slave)                        |
++------------------------------------------------+    +------------------------------------------------+
+                                  Database Replication

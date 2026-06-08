@@ -1,0 +1,45 @@
+                               +------------------+
+                               |       User       |
+                               |    Web Browser   |
+                               +------------------+
+                                         |
+                                         | HTTPS
+                                         v
+                               +------------------+
+                               |  www.foobar.com  |
+                               +------------------+
+                                         |
+                                         | SSL Certificate
+                                         v
+                         +--------------------------------+
+                         |            Firewall            |
+                         +--------------------------------+
+                                         |
+                                         v
+                         +--------------------------------+
+                         |            HAProxy             |
+                         |         Load Balancer          |
+                         |      SSL Termination           |
+                         +--------------------------------+
+                                  /                 \
+                                 /                   \
+                                v                     v
+
+      +------------------------------------------------+   +------------------------------------------------+
+      |                    SERVER 1                    |   |                    SERVER 2                    |
+      |------------------------------------------------|   |------------------------------------------------|
+      | Firewall                                       |   | Firewall                                       |
+      | Nginx (Web Server)                             |   | Nginx (Web Server)                             |
+      | Application Server                             |   | Application Server                             |
+      | Application Files                              |   | Application Files                              |
+      | MySQL Primary (Master)                         |   | MySQL Replica (Slave)                          |
+      | Monitoring Agent                               |   | Monitoring Agent                               |
+      +------------------------------------------------+   +------------------------------------------------+
+                               |
+                               | Database Replication
+                               v
+
+                    +--------------------------------+
+                    |      Monitoring Service        |
+                    | (Sumo Logic / Datadog etc.)    |
+                    +--------------------------------+
